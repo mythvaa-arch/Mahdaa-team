@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grand School Clock - Smart Time for Smart Learning</title>
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica', 'Arial', sans-serif;
+            background: linear-gradient(135deg, #FFFFFF 0%, #F8F0FF 50%, #FFF5F8 100%);
+            min-height: 100vh;
+            color: #1C1C1E;
+            line-height: 1.6;
+        }
+
+        /* Typography */
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        h2 {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        p {
+            font-size: 1rem;
+            color: rgba(28, 28, 30, 0.7);
+        }
+
+        /* Gradient Text */
+        .gradient-text {
+            background: linear-gradient(135deg, #450693 0%, #8C00FF 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .gradient-text-accent {
+            background: linear-gradient(135deg, #8C00FF 0%, #FF3F7F 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Layout */
+        .page {
+            display: none;
+            min-height: 100vh;
+            width: 100%;
+        }
+
+        .page.active {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            width: 100%;
+        }
+
+        .centered {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            text-align: center;
+            gap: 2rem;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.5rem 2rem;
+            width: 100%;
+        }
+
+        .back-button {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #8C00FF;
+            background: none;
+            border: none;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: opacity 0.3s;
+        }
+
+        .back-button:hover {
+            opacity: 0.7;
+        }
+
+        .header-title {
+            color: #450693;
+            font-weight: 500;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 0.75rem 2rem;
+            border-radius: 1rem;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #8C00FF 0%, #450693 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(140, 0, 255, 0.3);
+        }
+
+        .btn-primary:hover {
+            opacity: 0.9;
+            box-shadow: 0 6px 20px rgba(140, 0, 255, 0.4);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #450693;
+            border: 2px solid rgba(140, 0, 255, 0.3);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(140, 0, 255, 0.05);
+        }
+
+        .btn-icon {
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 50%;
+            padding: 0;
+            background: linear-gradient(135deg, #8C00FF 0%, #FF3F7F 100%);
+            color: white;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.3s;
+            box-shadow: 0 4px 12px rgba(140, 0, 255, 0.3);
+        }
+
+        .btn-icon:hover {
+            opacity: 0.9;
+        }
+
+        /* Cards */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            box-shadow: 0 4px 12px rgba(140, 0, 255, 0.1);
+            border: 1px solid rgba(140, 0, 255, 0.1);
+        }
+
+        /* Logo Circle */
+        .logo-circle {
+            width: 8rem;
+            height: 8rem;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #8C00FF 0%, #450693 50%, #FF3F7F 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 40px rgba(140, 0, 255, 0.4);
+        }
+
+        .logo-circle svg {
+            width: 4rem;
+            height: 4rem;
+            color: white;
+        }
+
+        /* Decorative Circles */
+        .decorative-circles {
+            position: relative;
+            width: 100%;
+            max-width: 24rem;
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .circle-outer {
+            position: absolute;
+            width: 16rem;
+            height: 16rem;
+            border-radius: 50%;
+            background: rgba(140, 0, 255, 0.05);
+            animation: pulse 2s infinite;
+        }
+
+        .circle-middle {
+            position: absolute;
+            width: 12rem;
+            height: 12rem;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(255, 63, 127, 0.1) 0%, rgba(255, 196, 0, 0.1) 100%);
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.8; }
+        }
+
+        /* Feature Grid */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            width: 100%;
+            max-width: 900px;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(20px);
+            border-radius: 2rem;
+            padding: 2rem;
+            border: 1px solid rgba(140, 0, 255, 0.1);
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .feature-card:hover {
+            background: rgba(255, 255, 255, 0.8);
+            box-shadow: 0 8px 24px rgba(140, 0, 255, 0.2);
+        }
+
+        .feature-icon {
+            width: 4rem;
+            height: 4rem;
+            border-radius: 1rem;
+            background: linear-gradient(135deg, rgba(140, 0, 255, 0.2) 0%, rgba(69, 6, 147, 0.2) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .feature-card:hover .feature-icon {
+            background: linear-gradient(135deg, rgba(140, 0, 255, 0.3) 0%, rgba(69, 6, 147, 0.3) 100%);
+        }
+
+        .feature-icon svg {
+            width: 2rem;
+            height: 2rem;
+            color: #450693;
+        }
+
+        /* Clock Display */
+        .clock-display {
+            font-size: 4rem;
+            font-weight: 300;
+            font-variant-numeric: tabular-nums;
+            color: #1C1C1E;
+            margin: 2rem 0;
+        }
+
+        /* Alarm List */
+        .alarm-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            width: 100%;
+        }
+
+        .alarm-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.5rem;
+        }
+
+        .alarm-info {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .alarm-time {
+            font-size: 2rem;
+            font-weight: 500;
+        }
+
+        .alarm-label {
+            color: rgba(28, 28, 30, 0.7);
+        }
+
+        .alarm-days {
+            font-size: 0.875rem;
+            color: rgba(28, 28, 30, 0.5);
+        }
+
+        /* Form Elements */
+        .form-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            color: rgba(28, 28, 30, 0.7);
+            margin-bottom: 0.5rem;
+            font-size: 0.875rem;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid rgba(140, 0, 255, 0.2);
+            border-radius: 0.75rem;
+            font-size: 1rem;
+            background: white;
+            color: #1C1C1E;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .form-input:focus {
+            border-color: #8C00FF;
+            box-shadow: 0 0 0 3px rgba(140, 0, 255, 0.1);
+        }
+
+        .time-input {
+            font-size: 2rem;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        /* Slider */
+        .slider {
+            width: 100%;
+            height: 6px;
+            border-radius: 3px;
+            background: rgba(140, 0, 255, 0.2);
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #8C00FF 0%, #FF3F7F 100%);
+            cursor: pointer;
+        }
+
+        .slider::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #8C00FF 0%, #FF3F7F 100%);
+            cursor: pointer;
+            border: none;
+        }
+
+        /* Toggle Switch */
+        .toggle {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 28px;
+        }
+
+        .toggle input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: 0.3s;
+            border-radius: 28px;
+        }
+
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 20px;
+            width: 20px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: 0.3s;
+            border-radius: 50%;
+        }
+
+        .toggle input:checked + .toggle-slider {
+            background: linear-gradient(135deg, #8C00FF 0%, #450693 100%);
+        }
+
+        .toggle input:checked + .toggle-slider:before {
+            transform: translateX(22px);
+        }
+
+        /* Day Pills */
+        .days-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .day-pill {
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            border: 2px solid rgba(140, 0, 255, 0.2);
+            background: white;
+            color: #450693;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.875rem;
+        }
+
+        .day-pill.selected {
+            background: linear-gradient(135deg, #8C00FF 0%, #FF3F7F 100%);
+            color: white;
+            border-color: transparent;
+        }
+
+        /* Period Card */
+        .period-card {
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .period-card.active {
+            box-shadow: 0 0 0 2px #8C00FF;
+        }
+
+        .period-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+
+        .period-times {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .delete-button {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            color: #d4183d;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        /* Countdown */
+        .countdown-card {
+            background: linear-gradient(135deg, rgba(140, 0, 255, 0.1) 0%, rgba(255, 63, 127, 0.1) 50%, rgba(255, 196, 0, 0.1) 100%);
+            backdrop-filter: blur(20px);
+            border-radius: 1.5rem;
+            padding: 2rem;
+            text-align: center;
+            border: 1px solid rgba(140, 0, 255, 0.2);
+            margin-bottom: 2rem;
+        }
+
+        .countdown-label {
+            font-size: 0.875rem;
+            color: rgba(69, 6, 147, 0.7);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .countdown-time {
+            font-size: 3rem;
+            font-weight: 600;
+        }
+
+        /* Button Row */
+        .button-row {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .button-row .btn {
+            flex: 1;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            h2 { font-size: 1.5rem; }
+            .clock-display { font-size: 3rem; }
+            .countdown-time { font-size: 2rem; }
+            .logo-circle { width: 6rem; height: 6rem; }
+            .logo-circle svg { width: 3rem; height: 3rem; }
+            .feature-grid { grid-template-columns: 1fr; }
+        }
+
+        /* Utility Classes */
+        .flex { display: flex; }
+        .flex-col { flex-direction: column; }
+        .items-center { align-items: center; }
+        .justify-between { justify-content: space-between; }
+        .gap-1 { gap: 0.5rem; }
+        .gap-2 { gap: 1rem; }
+        .gap-4 { gap: 2rem; }
+        .mb-2 { margin-bottom: 1rem; }
+        .mb-4 { margin-bottom: 2rem; }
+        .w-full { width: 100%; }
+        .text-center { text-align: center; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+    <!-- Welcome Page -->
+    <div id="welcome-page" class="page active">
+        <div class="centered container">
+            <div class="logo-circle">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="10" stroke-width="1.5"/>
+                    <path d="M12 6v6l4 2" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <div>
+                <h1 class="gradient-text">Grand School Clock</h1>
+                <p>Smart Time for Smart Learning.</p>
+            </div>
+            <div class="flex flex-col gap-2" style="width: 100%; max-width: 400px;">
+                <button class="btn btn-primary" onclick="navigateTo('home-page')">Get Started</button>
+                <button class="btn btn-secondary" onclick="navigateTo('home-page')">Continue as Guest</button>
+            </div>
+            <p style="font-size: 0.875rem; margin-top: 2rem;">Designed with clarity. Inspired by Apple.</p>
+        </div>
+    </div>
+
+    <!-- Home Page -->
+    <div id="home-page" class="page">
+        <div class="centered container">
+            <div class="decorative-circles">
+                <div class="circle-outer"></div>
+                <div class="circle-middle"></div>
+                <div class="logo-circle">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="10" stroke-width="1.5"/>
+                        <path d="M12 6v6l4 2" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                </div>
+            </div>
+            <div>
+                <h1 class="gradient-text">Welcome to Grand School Clock</h1>
+                <p style="max-width: 500px;">Manage your time efficiently with smart alarms and automated school schedules designed for modern learning.</p>
+            </div>
+            <button class="btn btn-primary" onclick="navigateTo('menu-page')">Start</button>
+        </div>
+    </div>
+
+    <!-- Menu Page -->
+    <div id="menu-page" class="page">
+        <div class="header">
+            <button class="back-button" onclick="navigateTo('home-page')">
+                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path d="M15 18l-6-6 6-6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Back
+            </button>
+            <span class="header-title">GS Clock</span>
+            <div style="width: 4rem;"></div>
+        </div>
+        <div class="centered container" style="min-height: calc(100vh - 80px);">
+            <div class="feature-grid">
+                <div class="feature-card" onclick="navigateTo('alarm-page')">
+                    <div class="feature-icon">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path d="M6 8a6 6 0 0112 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 003.4 0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <span>Set Alarm</span>
+                </div>
+                <div class="feature-card" onclick="navigateTo('schedule-page')">
+                    <div class="feature-icon">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2" stroke-width="2"/>
+                            <line x1="16" y1="2" x2="16" y2="6" stroke-width="2" stroke-linecap="round"/>
+                            <line x1="8" y1="2" x2="8" y2="6" stroke-width="2" stroke-linecap="round"/>
+                            <line x1="3" y1="10" x2="21" y2="10" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <span>Schedule</span>
+                </div>
+                <div class="feature-card" onclick="navigateTo('settings-page')">
+                    <div class="feature-icon">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="3" stroke-width="2"/>
+                            <path d="M12 1v6m0 6v6M5.64 5.64l4.24 4.24m4.24 4.24l4.24 4.24M1 12h6m6 0h6M5.64 18.36l4.24-4.24m4.24-4.24l4.24-4.24" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <span>Settings</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alarm Page -->
+    <div id="alarm-page" class="page">
+        <div class="header">
+            <button class="back-button" onclick="navigateTo('menu-page')">
+                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path d="M15 18l-6-6 6-6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Back
+            </button>
+            <span class="header-title">Alarms</span>
+            <div style="width: 4rem;"></div>
+        </div>
+        <div class="container" style="max-width: 800px;">
+            <div class="glass-card text-center mb-4">
+                <div id="current-time" class="clock-display">00:00:00</div>
+            </div>
+            
+            <div class="flex items-center justify-between mb-2">
+                <h2 style="color: #450693;">Your Alarms</h2>
+                <button class="btn-icon" onclick="navigateTo('alarm-setup-page')">
+                    <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <line x1="12" y1="5" x2="12" y2="19" stroke-width="2" stroke-linecap="round"/>
+                        <line x1="5" y1="12" x2="19" y2="12" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div id="alarm-list" class="alarm-list"></div>
+        </div>
+    </div>
+
+    <!-- Alarm Setup Page -->
+    <div id="alarm-setup-page" class="page">
+        <div class="header">
+            <button class="back-button" onclick="navigateTo('alarm-page')">
+                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path d="M15 18l-6-6 6-6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Back
+            </button>
+            <span class="header-title">New Alarm</span>
+            <div style="width: 4rem;"></div>
+        </div>
+        <div class="container" style="max-width: 600px;">
+            <div class="glass-card form-section">
+                <label class="form-label">Time</label>
+                <input type="time" id="alarm-time" class="form-input time-input" value="07:00">
+            </div>
+
+            <div class="glass-card form-section">
+                <label class="form-label">Label</label>
+                <input type="text" id="alarm-label" class="form-input" placeholder="Alarm name" value="Morning Alarm">
+            </div>
+
+            <div class="glass-card form-section">
+                <label class="form-label">Alarm Tone</label>
+                <select id="alarm-tone" class="form-input">
+                    <option value="default">Default</option>
+                    <option value="chime">Chime</option>
+                    <option value="bells">School Bell</option>
+                    <option value="notification">Notification</option>
+                </select>
+            </div>
+
+            <div class="glass-card form-section">
+                <label class="form-label">Volume: <span id="volume-value">70</span>%</label>
+                <input type="range" id="alarm-volume" class="slider" min="0" max="100" value="70" oninput="updateVolume(this.value)">
+            </div>
+
+            <div class="glass-card form-section">
+                <label class="form-label">Repeat</label>
+                <div class="days-grid" id="days-selector">
+                    <button class="day-pill" onclick="toggleDay(this, 'Mon')">Mon</button>
+                    <button class="day-pill" onclick="toggleDay(this, 'Tue')">Tue</button>
+                    <button class="day-pill" onclick="toggleDay(this, 'Wed')">Wed</button>
+                    <button class="day-pill" onclick="toggleDay(this, 'Thu')">Thu</button>
+                    <button class="day-pill" onclick="toggleDay(this, 'Fri')">Fri</button>
+                    <button class="day-pill" onclick="toggleDay(this, 'Sat')">Sat</button>
+                    <button class="day-pill" onclick="toggleDay(this, 'Sun')">Sun</button>
+                </div>
+            </div>
+
+            <div class="glass-card form-section flex items-center justify-between">
+                <label class="form-label" style="margin: 0;">Vibration</label>
+                <label class="toggle">
+                    <input type="checkbox" id="alarm-vibration" checked>
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+
+            <div class="button-row">
+                <button class="btn btn-secondary" onclick="previewAlarmSound()">Preview Sound</button>
+                <button class="btn btn-primary" onclick="saveAlarm()">Save Alarm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Schedule Page -->
+    <div id="schedule-page" class="page">
+        <div class="header">
+            <button class="back-button" onclick="navigateTo('menu-page')">
+                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path d="M15 18l-6-6 6-6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Back
+            </button>
+            <span class="header-title">School Schedule</span>
+            <div style="width: 4rem;"></div>
+        </div>
+        <div class="container" style="max-width: 900px;">
+            <div id="next-class-countdown" class="countdown-card hidden">
+                <span class="countdown-label">Next class in</span>
+                <span class="countdown-time gradient-text-accent" id="countdown-minutes">--</span>
+            </div>
+
+            <div class="text-center mb-4">
+                <button class="btn btn-secondary" onclick="testScheduleBell()">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path d="M11 5L6 9H2v6h4l5 4V5zM19.07 4.93a10 10 0 010 14.14M15.54 8.46a5 5 0 010 7.07" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    Test Schedule Bell
+                </button>
+            </div>
+
+            <div class="flex items-center justify-between mb-2">
+                <h2 style="color: #450693;">Class Periods</h2>
+                <button class="btn-icon" onclick="addPeriod()">
+                    <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <line x1="12" y1="5" x2="12" y2="19" stroke-width="2" stroke-linecap="round"/>
+                        <line x1="5" y1="12" x2="19" y2="12" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div id="periods-list"></div>
+
+            <button class="btn btn-primary w-full" onclick="saveSchedule()">Save Schedule</button>
+        </div>
+    </div>
+
+    <!-- Settings Page -->
+    <div id="settings-page" class="page">
+        <div class="header">
+            <button class="back-button" onclick="navigateTo('menu-page')">
+                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path d="M15 18l-6-6 6-6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Back
+            </button>
+            <span class="header-title">Settings</span>
+            <div style="width: 4rem;"></div>
+        </div>
+        <div class="container" style="max-width: 600px;">
+            <div class="glass-card form-section">
+                <label class="form-label">Time Format</label>
+                <select id="time-format" class="form-input">
+                    <option value="12h">12-Hour</option>
+                    <option value="24h">24-Hour</option>
+                </select>
+            </div>
+
+            <div class="glass-card form-section">
+                <label class="form-label">Default Alarm Volume: <span id="default-volume-value">80</span>%</label>
+                <input type="range" id="default-volume" class="slider" min="0" max="100" value="80" oninput="updateDefaultVolume(this.value)">
+            </div>
+
+            <div class="glass-card form-section" style="border: 1px solid rgba(140, 0, 255, 0.1);">
+                <h3 style="color: #450693;">About</h3>
+                <div style="display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.875rem;">
+                    <div class="flex justify-between">
+                        <span>Version</span>
+                        <span style="color: #8C00FF;">1.0.0</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span>Build</span>
+                        <span style="color: #8C00FF;">2025.11.04</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span>Theme</span>
+                        <span style="color: #8C00FF;">Purple Gradient</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="button-row">
+                <button class="btn btn-secondary" onclick="navigateTo('menu-page')">Back to Menu</button>
+                <button class="btn btn-primary" onclick="saveSettings()">Save Settings</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================
+        // AUDIO UTILITIES
+        // ============================================
+        class AlarmSound {
+            constructor() {
+                this.audioContext = null;
+                this.oscillator = null;
+                this.gainNode = null;
+                
+                if (typeof window !== 'undefined') {
+                    this.audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                }
+            }
+
+            playDefaultAlarm(volume = 0.5) {
+                if (!this.audioContext) return;
+                this.stop();
+
+                this.oscillator = this.audioContext.createOscillator();
+                this.gainNode = this.audioContext.createGain();
+
+                this.oscillator.connect(this.gainNode);
+                this.gainNode.connect(this.audioContext.destination);
+
+                this.oscillator.frequency.value = 880;
+                this.gainNode.gain.value = volume;
+                this.oscillator.start();
+
+                const now = this.audioContext.currentTime;
+                for (let i = 0; i < 5; i++) {
+                    this.gainNode.gain.setValueAtTime(volume, now + i * 0.5);
+                    this.gainNode.gain.setValueAtTime(0, now + i * 0.5 + 0.2);
+                }
+
+                setTimeout(() => this.stop(), 2500);
+            }
+
+            playChime(volume = 0.5) {
+                if (!this.audioContext) return;
+                this.stop();
+
+                const frequencies = [523.25, 659.25, 783.99];
+                const now = this.audioContext.currentTime;
+
+                frequencies.forEach((freq, index) => {
+                    const osc = this.audioContext.createOscillator();
+                    const gain = this.audioContext.createGain();
+
+                    osc.connect(gain);
+                    gain.connect(this.audioContext.destination);
+
+                    osc.frequency.value = freq;
+                    osc.type = 'sine';
+
+                    gain.gain.setValueAtTime(0, now + index * 0.3);
+                    gain.gain.linearRampToValueAtTime(volume, now + index * 0.3 + 0.1);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + index * 0.3 + 1);
+
+                    osc.start(now + index * 0.3);
+                    osc.stop(now + index * 0.3 + 1);
+                });
+            }
+
+            playSchoolBell(volume = 0.5) {
+                if (!this.audioContext) return;
+                this.stop();
+
+                const frequencies = [698.46, 830.61];
+                const now = this.audioContext.currentTime;
+
+                frequencies.forEach((freq, index) => {
+                    const osc = this.audioContext.createOscillator();
+                    const gain = this.audioContext.createGain();
+
+                    osc.connect(gain);
+                    gain.connect(this.audioContext.destination);
+
+                    osc.frequency.value = freq;
+                    osc.type = 'sine';
+
+                    const startTime = now + index * 1;
+                    gain.gain.setValueAtTime(volume * 0.8, startTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, startTime + 2);
+
+                    osc.start(startTime);
+                    osc.stop(startTime + 2);
+                });
+            }
+
+            playNotification(volume = 0.5) {
+                if (!this.audioContext) return;
+                this.stop();
+
+                const osc = this.audioContext.createOscillator();
+                const gain = this.audioContext.createGain();
+
+                osc.connect(gain);
+                gain.connect(this.audioContext.destination);
+
+                osc.frequency.value = 1046.50;
+                osc.type = 'sine';
+
+                const now = this.audioContext.currentTime;
+                gain.gain.setValueAtTime(volume, now);
+                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
+
+                osc.start(now);
+                osc.stop(now + 0.3);
+            }
+
+            stop() {
+                if (this.oscillator) {
+                    try {
+                        this.oscillator.stop();
+                    } catch (e) {}
+                    this.oscillator = null;
+                }
+                if (this.gainNode) {
+                    this.gainNode = null;
+                }
+            }
+        }
+
+        const alarmSound = new AlarmSound();
+
+        // ============================================
+        // STATE MANAGEMENT
+        // ============================================
+        let alarms = [
+            { id: '1', time: '07:00', label: 'Wake Up', enabled: true, days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'], tone: 'default', volume: 70 },
+            { id: '2', time: '14:30', label: 'Study Time', enabled: false, days: [], tone: 'chime', volume: 70 }
+        ];
+
+        let periods = [
+            { id: '1', name: 'Mathematics', startTime: '08:00', endTime: '09:00', autoAlarm: true },
+            { id: '2', name: 'Science', startTime: '09:15', endTime: '10:15', autoAlarm: true },
+            { id: '3', name: 'English', startTime: '10:30', endTime: '11:30', autoAlarm: false }
+        ];
+
+        let settings = {
+            timeFormat: '24h',
+            defaultVolume: 80
+        };
+
+        // ============================================
+        // NAVIGATION
+        // ============================================
+        function navigateTo(pageId) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById(pageId).classList.add('active');
+
+            // Initialize page-specific content
+            if (pageId === 'alarm-page') {
+                renderAlarms();
+                startClock();
+            } else if (pageId === 'schedule-page') {
+                renderPeriods();
+                updateCountdown();
+            }
+        }
+
+        // ============================================
+        // CLOCK
+        // ============================================
+        let clockInterval;
+
+        function startClock() {
+            if (clockInterval) clearInterval(clockInterval);
+            
+            function updateClock() {
+                const now = new Date();
+                const hours = String(now.getHours()).padStart(2, '0');
+                const minutes = String(now.getMinutes()).padStart(2, '0');
+                const seconds = String(now.getSeconds()).padStart(2, '0');
+                const timeElement = document.getElementById('current-time');
+                if (timeElement) {
+                    timeElement.textContent = `${hours}:${minutes}:${seconds}`;
+                }
+            }
+
+            updateClock();
+            clockInterval = setInterval(updateClock, 1000);
+        }
+
+        // ============================================
+        // ALARMS
+        // ============================================
+        function renderAlarms() {
+            const container = document.getElementById('alarm-list');
+            if (!container) return;
+
+            container.innerHTML = alarms.map(alarm => `
+                <div class="glass-card alarm-item">
+                    <div class="alarm-info">
+                        <div class="alarm-time">${alarm.time}</div>
+                        <div class="alarm-label">${alarm.label}</div>
+                        ${alarm.days.length > 0 ? `<div class="alarm-days">${alarm.days.join(', ')}</div>` : ''}
+                    </div>
+                    <label class="toggle">
+                        <input type="checkbox" ${alarm.enabled ? 'checked' : ''} onchange="toggleAlarm('${alarm.id}')">
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+            `).join('');
+        }
+
+        function toggleAlarm(id) {
+            const alarm = alarms.find(a => a.id === id);
+            if (alarm) {
+                alarm.enabled = !alarm.enabled;
+                saveToLocalStorage();
+            }
+        }
+
+        function toggleDay(button, day) {
+            button.classList.toggle('selected');
+        }
+
+        function updateVolume(value) {
+            document.getElementById('volume-value').textContent = value;
+        }
+
+        function previewAlarmSound() {
+            const tone = document.getElementById('alarm-tone').value;
+            const volume = parseInt(document.getElementById('alarm-volume').value) / 100;
+
+            switch(tone) {
+                case 'default':
+                    alarmSound.playDefaultAlarm(volume);
+                    break;
+                case 'chime':
+                    alarmSound.playChime(volume);
+                    break;
+                case 'bells':
+                    alarmSound.playSchoolBell(volume);
+                    break;
+                case 'notification':
+                    alarmSound.playNotification(volume);
+                    break;
+            }
+        }
+
+        function saveAlarm() {
+            const time = document.getElementById('alarm-time').value;
+            const label = document.getElementById('alarm-label').value;
+            const tone = document.getElementById('alarm-tone').value;
+            const volume = parseInt(document.getElementById('alarm-volume').value);
+            const vibration = document.getElementById('alarm-vibration').checked;
+            
+            const selectedDays = Array.from(document.querySelectorAll('#days-selector .day-pill.selected'))
+                .map(btn => btn.textContent);
+
+            const newAlarm = {
+                id: Date.now().toString(),
+                time,
+                label,
+                tone,
+                volume,
+                days: selectedDays,
+                vibration,
+                enabled: true
+            };
+
+            alarms.push(newAlarm);
+            saveToLocalStorage();
+            
+            // Reset form
+            document.getElementById('alarm-time').value = '07:00';
+            document.getElementById('alarm-label').value = 'Morning Alarm';
+            document.getElementById('alarm-tone').value = 'default';
+            document.getElementById('alarm-volume').value = 70;
+            document.querySelectorAll('#days-selector .day-pill').forEach(btn => btn.classList.remove('selected'));
+            
+            navigateTo('alarm-page');
+        }
+
+        // ============================================
+        // SCHEDULE
+        // ============================================
+        function renderPeriods() {
+            const container = document.getElementById('periods-list');
+            if (!container) return;
+
+            container.innerHTML = periods.map((period, index) => `
+                <div class="glass-card period-card" id="period-${period.id}">
+                    <button class="delete-button" onclick="deletePeriod('${period.id}')">
+                        <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path d="M3 6h18M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </button>
+                    <div class="form-section">
+                        <input type="text" class="form-input" value="${period.name}" onchange="updatePeriod('${period.id}', 'name', this.value)" placeholder="Class name">
+                    </div>
+                    <div class="period-times">
+                        <div>
+                            <label class="form-label">Start Time</label>
+                            <input type="time" class="form-input" value="${period.startTime}" onchange="updatePeriod('${period.id}', 'startTime', this.value)">
+                        </div>
+                        <div>
+                            <label class="form-label">End Time</label>
+                            <input type="time" class="form-input" value="${period.endTime}" onchange="updatePeriod('${period.id}', 'endTime', this.value)">
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <label class="form-label" style="margin: 0;">Auto-Alarm (Start & End)</label>
+                        <label class="toggle">
+                            <input type="checkbox" ${period.autoAlarm ? 'checked' : ''} onchange="updatePeriod('${period.id}', 'autoAlarm', this.checked)">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+            `).join('');
+
+            checkActivePeriod();
+        }
+
+        function addPeriod() {
+            const newPeriod = {
+                id: Date.now().toString(),
+                name: 'New Class',
+                startTime: '12:00',
+                endTime: '13:00',
+                autoAlarm: false
+            };
+            periods.push(newPeriod);
+            renderPeriods();
+            saveToLocalStorage();
+        }
+
+        function deletePeriod(id) {
+            periods = periods.filter(p => p.id !== id);
+            renderPeriods();
+            saveToLocalStorage();
+        }
+
+        function updatePeriod(id, field, value) {
+            const period = periods.find(p => p.id === id);
+            if (period) {
+                period[field] = value;
+                saveToLocalStorage();
+                if (field === 'startTime' || field === 'endTime') {
+                    updateCountdown();
+                }
+            }
+        }
+
+        function checkActivePeriod() {
+            const now = new Date();
+            const currentMinutes = now.getHours() * 60 + now.getMinutes();
+
+            periods.forEach(period => {
+                const [startH, startM] = period.startTime.split(':').map(Number);
+                const [endH, endM] = period.endTime.split(':').map(Number);
+                const startMinutes = startH * 60 + startM;
+                const endMinutes = endH * 60 + endM;
+
+                const element = document.getElementById(`period-${period.id}`);
+                if (element) {
+                    if (currentMinutes >= startMinutes && currentMinutes < endMinutes) {
+                        element.classList.add('active');
+                    } else {
+                        element.classList.remove('active');
+                    }
+                }
+            });
+        }
+
+        function updateCountdown() {
+            const now = new Date();
+            const currentMinutes = now.getHours() * 60 + now.getMinutes();
+            
+            let nextClass = null;
+            let minDiff = Infinity;
+
+            periods.forEach(period => {
+                const [hours, minutes] = period.startTime.split(':').map(Number);
+                const periodMinutes = hours * 60 + minutes;
+                const diff = periodMinutes - currentMinutes;
+                
+                if (diff > 0 && diff < minDiff) {
+                    minDiff = diff;
+                    nextClass = period;
+                }
+            });
+
+            const countdownCard = document.getElementById('next-class-countdown');
+            const countdownMinutes = document.getElementById('countdown-minutes');
+            
+            if (nextClass && countdownCard && countdownMinutes) {
+                countdownCard.classList.remove('hidden');
+                countdownMinutes.textContent = `${minDiff} minutes`;
+            } else if (countdownCard) {
+                countdownCard.classList.add('hidden');
+            }
+        }
+
+        function testScheduleBell() {
+            alarmSound.playSchoolBell(0.7);
+        }
+
+        function saveSchedule() {
+            saveToLocalStorage();
+            alert('Schedule saved successfully!');
+        }
+
+        // Auto-alarm checking
+        setInterval(() => {
+            const now = new Date();
+            const currentTime = now.getHours() * 60 + now.getMinutes();
+            
+            periods.forEach(period => {
+                if (!period.autoAlarm) return;
+                
+                const [startH, startM] = period.startTime.split(':').map(Number);
+                const [endH, endM] = period.endTime.split(':').map(Number);
+                const startTime = startH * 60 + startM;
+                const endTime = endH * 60 + endM;
+                
+                if (Math.abs(currentTime - startTime) < 1 || Math.abs(currentTime - endTime) < 1) {
+                    alarmSound.playSchoolBell(0.7);
+                }
+            });
+
+            checkActivePeriod();
+            updateCountdown();
+        }, 30000); // Check every 30 seconds
+
+        // ============================================
+        // SETTINGS
+        // ============================================
+        function updateDefaultVolume(value) {
+            document.getElementById('default-volume-value').textContent = value;
+            settings.defaultVolume = parseInt(value);
+        }
+
+        function saveSettings() {
+            settings.timeFormat = document.getElementById('time-format').value;
+            saveToLocalStorage();
+            alert('Settings saved successfully!');
+        }
+
+        // ============================================
+        // LOCAL STORAGE
+        // ============================================
+        function saveToLocalStorage() {
+            localStorage.setItem('grandSchoolClock_alarms', JSON.stringify(alarms));
+            localStorage.setItem('grandSchoolClock_periods', JSON.stringify(periods));
+            localStorage.setItem('grandSchoolClock_settings', JSON.stringify(settings));
+        }
+
+        function loadFromLocalStorage() {
+            const savedAlarms = localStorage.getItem('grandSchoolClock_alarms');
+            const savedPeriods = localStorage.getItem('grandSchoolClock_periods');
+            const savedSettings = localStorage.getItem('grandSchoolClock_settings');
+
+            if (savedAlarms) alarms = JSON.parse(savedAlarms);
+            if (savedPeriods) periods = JSON.parse(savedPeriods);
+            if (savedSettings) {
+                settings = JSON.parse(savedSettings);
+                document.getElementById('time-format').value = settings.timeFormat;
+                document.getElementById('default-volume').value = settings.defaultVolume;
+                document.getElementById('default-volume-value').textContent = settings.defaultVolume;
+            }
+        }
+
+        // ============================================
+        // INITIALIZATION
+        // ============================================
+        window.addEventListener('DOMContentLoaded', () => {
+            loadFromLocalStorage();
+            startClock();
+        });
+    </script>
+</body>
+</html>
